@@ -31,6 +31,7 @@ Requirements:
         DAILY_API_KEY=daily_api_key
         OPENAI_API_KEY=openai_api_key
         ELEVENLABS_API_KEY=elevenlabs_api_key
+        ELEVENLABS_VOICE_ID=voice_id_available_to_your_account  # optional
         MEM0_API_KEY=mem0_api_key
         ANTHROPIC_API_KEY=anthropic_api_key (if using Claude with local config)
 
@@ -115,7 +116,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments):
     tts = ElevenLabsTTSService(
         api_key=os.environ["ELEVENLABS_API_KEY"],
         settings=ElevenLabsTTSService.Settings(
-            voice="pNInz6obpgDQGcFmaJgB",
+            voice=os.getenv("ELEVENLABS_VOICE_ID", "").strip() or "pNInz6obpgDQGcFmaJgB",
         ),
     )
 
